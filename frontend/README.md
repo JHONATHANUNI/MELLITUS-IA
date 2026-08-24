@@ -1,19 +1,19 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta plantilla ofrece una configuración mínima para usar React con Vite, con recarga en caliente (HMR) y algunas reglas básicas de ESLint.
 
-Currently, two official plugins are available:
+Actualmente hay dos plugins oficiales disponibles (los nombres y enlaces se mantienen en inglés):
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) — usa [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) — usa [SWC](https://swc.rs/)
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El React Compiler no está habilitado en esta plantilla debido a su impacto en el rendimiento de desarrollo y compilación. Si quieres añadirlo, consulta la documentación oficial: [React Compiler installation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+## Ampliar la configuración de ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Si estás desarrollando una aplicación para producción, recomendamos actualizar la configuración para habilitar reglas de linting que aprovechen la información de tipos (type-aware):
 
 ```js
 export default defineConfig([
@@ -73,3 +73,79 @@ export default defineConfig([
 ])
 
 ```
+
+## Objetivos del proyecto
+
+**Objetivo general propuesto**
+
+Diseñar e implementar una plataforma web con un chatbot basado en inteligencia artificial que permita brindar orientación e información interactiva sobre la Diabetes Mellitus Tipo 2.
+
+**Objetivos específicos propuestos**
+
+- Identificar los requisitos funcionales y no funcionales del sistema.
+- Diseñar la arquitectura e interfaz de la plataforma web.
+- Desarrollar e implementar la plataforma con chatbot.
+- Realizar pruebas y validar el funcionamiento del sistema.
+
+
+## Resumen del proyecto (Español)
+
+Este repositorio contiene una aplicación full‑stack en desarrollo:
+
+- **Backend**: TypeScript + Node.js (carpeta `backend/`). Proporciona API REST, autenticación y acceso a la base de datos.
+- **Frontend**: React + TypeScript + Vite (carpeta `frontend/`). Interfaz basada en componentes, rutas para Chat, Home, Login y Registro.
+
+Objetivo: construir una plataforma de comunicación/IA (MVP) con experiencia en tiempo real, manejo de usuarios y conexión segura al backend.
+
+### Arquitectura y diseño
+
+- Separación clara entre `frontend` y `backend` para facilitar despliegue y pruebas.
+- Frontend con Vite para recarga rápida (HMR) y compilación eficiente.
+- Backend modular con controladores, servicios y middlewares para mantener la lógica desacoplada.
+
+### Proceso de diseño y desarrollo
+
+- Fase actual: iteración inicial — estructura de carpetas, rutas y pantallas básicas implementadas.
+- Diseño: componentes reutilizables en `frontend/src/components/` y páginas en `frontend/src/pages/`.
+- Desarrollo: enfoque en pruebas locales rápidas, linters configurados y tipado fuerte con TypeScript.
+
+### Estado de funcionalidades
+
+- Autenticación de usuarios: en progreso (endpoints y pantallas básicas listas).
+- Chat / Mensajería: prototipo en `frontend/src/pages/Chat.tsx` (interfaz inicial).
+- Integración con servicios: servicios básicos en `frontend/src/services/api.ts` y `backend/services/`.
+
+### Cómo ejecutar localmente (rápido)
+
+1. Instalar dependencias en las dos carpetas:
+
+```bash
+cd backend
+npm install
+
+cd ../frontend
+npm install
+```
+
+2. Levantar servidores en dos terminales:
+
+```bash
+cd backend
+npm run dev
+
+cd ../frontend
+npm run dev
+```
+
+Nota: revisar `package.json` en cada carpeta para scripts exactos.
+
+### Próximos pasos sugeridos
+
+- Completar endpoints de autenticación y pruebas E2E.
+- Implementar persistencia y migraciones en el backend.
+- Mejorar UI/UX del chat y agregar manejo de errores y validaciones.
+- Preparar scripts de despliegue y CI/CD.
+
+---
+
+Si quieres, ajusto el tono (más técnico o más orientado a producto), traduzco todo el README al español por completo, o preparo un `README.md` global en la raíz con instrucciones de monorepo.

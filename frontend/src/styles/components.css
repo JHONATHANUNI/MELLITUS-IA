@@ -1,0 +1,147 @@
+.content-section {
+  padding: 0;
+}
+
+.content-section h1 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  color: var(--color-text);
+}
+
+.content-section .small {
+  color: var(--color-text-secondary);
+}
+
+.section-header {
+  margin-bottom: var(--space-4);
+}
+
+.section-header h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Accessibility: focus outlines */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid rgba(25,118,210,0.15);
+  outline-offset: 2px;
+}
+
+/* Keep styling minimal: components reuse existing global classes like .card and .btn */
+
+/* Header toggle */
+.nav-toggle {
+  display: none;
+}
+
+.chat-link {
+  background: var(--color-primary);
+  color: white !important;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Category card */
+.category-card {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  background: var(--color-surface);
+  border: 1px solid rgba(17,24,39,0.04);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.category-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.category-body h3 {
+  margin: 0 0 0.25rem 0;
+}
+
+.category-cta .btn {
+  padding: 0.45rem 0.7rem;
+}
+
+/* Learning cards */
+.learning-card {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(17,24,39,0.04);
+  background: var(--color-surface);
+}
+
+.learning-icon { width: 48px; height: 48px; display:flex;align-items:center;justify-content:center }
+
+.chat-preview { padding: var(--space-4); border-radius: var(--radius-md); background: linear-gradient(180deg, rgba(25,118,210,0.04), rgba(25,118,210,0.02)); }
+.chat-bubble { padding: 0.6rem 0.9rem; border-radius: 12px; margin-bottom: 0.5rem; max-width: 85%; display: inline-block }
+.chat-bubble.bot { background: rgba(255,255,255,0.9); border: 1px solid rgba(17,24,39,0.03) }
+.chat-bubble.user { background: var(--color-primary); color: white; margin-left: auto }
+
+/* Grids */
+.categories-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(3, 1fr) }
+.learning-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(4, 1fr) }
+
+@media (max-width: 1024px) {
+  .categories-grid { grid-template-columns: repeat(2, 1fr) }
+  .learning-grid { grid-template-columns: repeat(2, 1fr) }
+}
+
+@media (max-width: 600px) {
+  .categories-grid { grid-template-columns: 1fr }
+  .learning-grid { grid-template-columns: 1fr }
+}
+
+/* Process steps */
+.process-steps { display: grid; gap: var(--space-4) }
+.process-step { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid rgba(17,24,39,0.04) }
+.step-badge { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); display:flex;align-items:center;justify-content:center;color:white;font-weight:700 }
+.step-badge span { font-size: 0.9rem }
+.step-body h4 { margin: 0 0 0.25rem 0 }
+
+/* Myth-Reality */
+.myth-list { display: grid; gap: var(--space-4) }
+.myth-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start }
+.myth, .reality { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid rgba(17,24,39,0.04) }
+.myth strong { color: var(--color-danger) }
+.reality strong { color: var(--color-success) }
+
+@media (max-width: 800px) {
+  .myth-pair { grid-template-columns: 1fr }
+}
