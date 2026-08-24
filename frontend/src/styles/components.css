@@ -145,3 +145,32 @@ textarea:focus {
 @media (max-width: 800px) {
   .myth-pair { grid-template-columns: 1fr }
 }
+
+/* Education page layouts */
+.education-hero-content { display: flex; gap: var(--space-7); align-items: center; flex-wrap: wrap }
+.education-hero-copy { flex: 1 1 420px }
+.education-hero-copy h1 { margin-top: 0.5rem; margin-bottom: 0.75rem; font-size: 2rem }
+.education-eyebrow { margin: 0; font-weight: 700; color: var(--color-secondary); letter-spacing: 0.08em }
+.education-hero-copy .btn { margin-top: var(--space-4) }
+.food-hero-visual { position: relative; flex: 0 1 320px; min-width: 260px; min-height: 220px; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(135deg, #e5f3ff, #e9faf6) }
+.food-orbit { position: absolute; border: 2px solid rgba(25, 118, 210, 0.2); border-radius: 50% }
+.food-orbit-large { width: 210px; height: 210px; top: 5px; left: 50%; transform: translateX(-50%) rotate(25deg); border-color: rgba(38, 166, 154, 0.3) }
+.food-orbit-small { width: 130px; height: 130px; top: 45px; left: 50%; transform: translateX(-50%) rotate(-35deg); border-color: rgba(25, 118, 210, 0.35) }
+.food-hero-center { position: absolute; top: 50%; left: 50%; display: grid; width: 52px; height: 52px; place-items: center; transform: translate(-50%, -50%); border-radius: 50%; background: var(--color-primary); color: white; font-size: 2rem; font-weight: 300 }
+.food-label { position: absolute; padding: 0.35rem 0.65rem; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.9); color: var(--color-text-secondary); font-size: 0.85rem; box-shadow: var(--shadow-sm) }
+.food-label-one { top: 22px; left: 18px }
+.food-label-two { right: 18px; bottom: 28px }
+.food-label-three { bottom: 12px; left: 28px }
+.education-split { display: flex; gap: var(--space-4); flex-wrap: wrap }
+.education-split > * { flex: 1 1 300px }
+.label-reading-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(5, 1fr) }
+
+@media (max-width: 1024px) {
+  .label-reading-grid { grid-template-columns: repeat(3, 1fr) }
+}
+
+@media (max-width: 600px) {
+  .education-hero-content { gap: var(--space-5) }
+  .food-hero-visual { width: 100%; min-width: 0 }
+  .label-reading-grid { grid-template-columns: 1fr }
+}
