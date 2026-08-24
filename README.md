@@ -14,7 +14,7 @@ Construir una experiencia educativa publica, profesional y mantenible para compr
 - FASE 2 - COMPLETADA: Home.
 - FASE 3 - COMPLETADA: Diabetes Mellitus Tipo 2.
 - FASE 4 - COMPLETADA: Tratamientos.
-- FASE 5 - PENDIENTE: Alimentacion.
+- FASE 5 - COMPLETADA: Alimentacion.
 
 ## Caracteristicas actuales
 
@@ -84,12 +84,74 @@ mellitus-ia/
 | `/` | Home | Completada |
 | `/diabetes` | Diabetes Mellitus Tipo 2 | Completada |
 | `/tratamientos` | Tratamientos | Completada |
-| `/alimentacion` | Alimentacion | Pendiente |
+| `/alimentacion` | Alimentacion | Completada |
 | `/actividad` | Actividad fisica | Pendiente |
 | `/prevencion` | Prevencion y cuidados | Pendiente |
 | `/faq` | Preguntas frecuentes | Pendiente |
 | `/chat` | Chatbot | Pendiente de integracion IA |
 | `/register` | Registro visual | No funcional |
+
+## Bitácora de desarrollo por fases
+
+### Fase 1 — Base visual
+
+- **Ruta/página:** Base compartida del frontend.
+- **Objetivo de la fase:** Establecer una interfaz visual, accesible y reutilizable para la plataforma educativa.
+- **Secciones/funcionalidades implementadas:** Design System, variables CSS, header, footer, layout principal, responsive base y foco visible.
+- **Componentes reutilizados:** No aplica; corresponde a la base inicial.
+- **Componentes nuevos:** `Header`, `Footer`, `MainLayout`, `Button`, `Card`, `ContentSection`, `SectionHeader`, `EducationalNotice`, `SourceReference`, `FAQAccordion`, `ChatInterface`.
+- **Datos:** No aplica.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** El chatbot, las fuentes verificadas y la lógica de negocio permanecen pendientes para fases posteriores.
+
+### Fase 2 — Home
+
+- **Ruta/página:** `/` — Home.
+- **Objetivo de la fase:** Crear la entrada principal de la plataforma y facilitar la navegación hacia los contenidos educativos.
+- **Secciones/funcionalidades implementadas:** Hero, introducción, categorías educativas, aprendizaje, preview del chatbot, fuentes y CTA final.
+- **Componentes reutilizados:** `ContentSection`, `Button`, `MainLayout` y componentes visuales base.
+- **Componentes nuevos:** `CategoryCard`, `LearningCard`, `ChatPreview`.
+- **Datos:** Contenido presentado directamente en `frontend/src/pages/Home.tsx`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** Las fuentes verificadas y la integración funcional del chatbot siguen pendientes.
+
+### Fase 3 — Diabetes Mellitus Tipo 2
+
+- **Ruta/página:** `/diabetes` — Diabetes Mellitus Tipo 2.
+- **Objetivo de la fase:** Presentar información educativa estructurada sobre la Diabetes Tipo 2 con una experiencia clara y accesible.
+- **Secciones/funcionalidades implementadas:** Hero, aviso educativo, definición, proceso relacionado con la glucosa, factores asociados, señales, identificación, seguimiento, cuidado integral, mitos, preguntas, fuentes y CTA al chat.
+- **Componentes reutilizados:** `Card`, `EducationalNotice`, `SectionHeader`, `SourceReference` y `Link`.
+- **Componentes nuevos:** `ProcessSteps`, `MythReality`.
+- **Datos:** `frontend/src/data/diabetes.ts`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** Incorporar fuentes verificadas y mantener pendiente la integración real del chatbot.
+
+### Fase 4 — Tratamientos
+
+- **Ruta/página:** `/tratamientos` — Tratamientos.
+- **Objetivo de la fase:** Explicar el tratamiento como un cuidado integral adaptado a cada persona, sin prescripción médica.
+- **Secciones/funcionalidades implementadas:** Hero, aviso educativo, enfoque integral, hábitos, tratamiento farmacológico conceptual, seguimiento, adherencia, orientación profesional, mitos, preguntas, fuentes y CTA al chat.
+- **Componentes reutilizados:** `Card`, `SectionHeader`, `EducationalNotice`, `ProcessSteps`, `MythReality`, `SourceReference`, `Button` y `Link`.
+- **Componentes nuevos:** No se crearon componentes nuevos.
+- **Datos:** `frontend/src/data/tratamientos.ts`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** Incorporar fuentes verificadas y mantener pendiente cualquier integración de IA o backend.
+
+### Fase 5 — Alimentación
+
+- **Ruta/página:** `/alimentacion` — Alimentación y Diabetes Mellitus Tipo 2.
+- **Objetivo de la fase:** Ampliar la plataforma educativa con información general, visual y no prescriptiva sobre alimentación y cuidado integral.
+- **Secciones/funcionalidades implementadas:** Hero, aviso educativo, importancia de la alimentación, principios, grupos de alimentos, hábitos, lectura de etiquetas, planificación, bebidas, consejos diarios, mitos, FAQ, fuentes y CTA al chat.
+- **Componentes reutilizados:** `Card`, `SectionHeader`, `EducationalNotice`, `MythReality`, `FAQAccordion`, `SourceReference` y `Link`.
+- **Componentes nuevos:** No se crearon componentes nuevos.
+- **Datos:** `frontend/src/data/alimentacion.ts`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ en 320, 390, 768 y 1440 px; sin overflow horizontal.
+- **Estado en Git:** Commit `d19e5f1`, pendiente de subir a `origin/main`.
+- **Pendientes de la fase:** Incorporar fuentes verificadas; el chatbot continúa siendo una interfaz de prototipo sin IA.
 
 ## Design System
 
@@ -154,7 +216,6 @@ El backend Express esta estructurado y cuenta con `/health`. La conexion funcion
 
 ## Alcance pendiente
 
-- FASE 5 - Alimentacion.
 - FASE 6 - Actividad fisica.
 - FASE 7 - Prevencion y cuidados.
 - FASE 8 - FAQ.
