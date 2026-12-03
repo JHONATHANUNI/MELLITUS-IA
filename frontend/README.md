@@ -1,151 +1,64 @@
-# React + TypeScript + Vite
+# Frontend — Diabetes Educa IA
 
-Esta plantilla ofrece una configuración mínima para usar React con Vite, con recarga en caliente (HMR) y algunas reglas básicas de ESLint.
+Este paquete contiene la interfaz web de MELLITUS-IA, construida con React, TypeScript y Vite.
 
-Actualmente hay dos plugins oficiales disponibles (los nombres y enlaces se mantienen en inglés):
+## Estado actual
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) — usa [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) — usa [SWC](https://swc.rs/)
+- Implementado: navegación pública, diseño responsivo básico y páginas de inicio, diabetes tipo 2, tratamientos y alimentación.
+- Prototipo: chat local en `/chat` que busca palabras clave y devuelve respuestas predefinidas.
+- Placeholder: actividad física, prevención y FAQ tienen rutas, pero el contenido todavía no está desarrollado.
+- No implementado: autenticación, persistencia, llamadas reales al backend y comunicación con un modelo de IA.
+- Registro: el formulario de `/register` es solo una interfaz visual; no envía ni almacena datos.
 
-## React Compiler
-
-El React Compiler no está habilitado en esta plantilla debido a su impacto en el rendimiento de desarrollo y compilación. Si quieres añadirlo, consulta la documentación oficial: [React Compiler installation](https://react.dev/learn/react-compiler/installation).
-
-## Ampliar la configuración de ESLint
-
-Si estás desarrollando una aplicación para producción, recomendamos actualizar la configuración para habilitar reglas de linting que aprovechen la información de tipos (type-aware):
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-## Objetivos del proyecto
-
-**Objetivo general propuesto**
-
-Diseñar e implementar una plataforma web con un chatbot basado en inteligencia artificial que permita brindar orientación e información interactiva sobre la Diabetes Mellitus Tipo 2.
-
-**Objetivos específicos propuestos**
-
-- Identificar los requisitos funcionales y no funcionales del sistema.
-- Diseñar la arquitectura e interfaz de la plataforma web.
-- Desarrollar e implementar la plataforma con chatbot.
-- Realizar pruebas y validar el funcionamiento del sistema.
-
-
-## Resumen del proyecto (Español)
-
-Este repositorio contiene una aplicación full‑stack en desarrollo:
-
-- **Backend**: TypeScript + Node.js (carpeta `backend/`). Proporciona API REST, autenticación y acceso a la base de datos.
-- **Frontend**: React + TypeScript + Vite (carpeta `frontend/`). Interfaz basada en componentes, rutas para Chat, Home, Login y Registro.
-
-Objetivo: construir una plataforma de comunicación/IA (MVP) con experiencia en tiempo real, manejo de usuarios y conexión segura al backend.
-
-### Arquitectura y diseño
-
-- Separación clara entre `frontend` y `backend` para facilitar despliegue y pruebas.
-- Frontend con Vite para recarga rápida (HMR) y compilación eficiente.
-- Backend modular con controladores, servicios y middlewares para mantener la lógica desacoplada.
-
-### Proceso de diseño y desarrollo
-
-- Fase actual: iteración inicial — estructura de carpetas, rutas y pantallas básicas implementadas.
-- Diseño: componentes reutilizables en `frontend/src/components/` y páginas en `frontend/src/pages/`.
-- Desarrollo: enfoque en pruebas locales rápidas, linters configurados y tipado fuerte con TypeScript.
-
-### Estado de funcionalidades
-
-- Autenticación de usuarios: en progreso (endpoints y pantallas básicas listas).
-- Chat / Mensajería: prototipo en `frontend/src/pages/Chat.tsx` (interfaz inicial).
-- Integración con servicios: servicios básicos en `frontend/src/services/api.ts` y `backend/services/`.
-
-### Cómo ejecutar localmente (rápido)
-
-1. Instalar dependencias en las dos carpetas:
+## Ejecutar
 
 ```bash
-cd backend
 npm install
-
-cd ../frontend
-npm install
-```
-
-2. Levantar servidores en dos terminales:
-
-```bash
-cd backend
-npm run dev
-
-cd ../frontend
 npm run dev
 ```
 
-Nota: revisar `package.json` en cada carpeta para scripts exactos.
+Vite mostrará la URL local de desarrollo. Los módulos educativos pueden abrirse sin backend porque el chat actual no consume una API.
 
-### Próximos pasos sugeridos
+## Validación
 
-- Completar endpoints de autenticación y pruebas E2E.
-- Implementar persistencia y migraciones en el backend.
-- Mejorar UI/UX del chat y agregar manejo de errores y validaciones.
-- Preparar scripts de despliegue y CI/CD.
+```bash
+npm run lint
+npm run build
+```
 
----
+El script `build` compila el código de React y genera la salida de Vite. Estos comandos validan el frontend, pero no constituyen pruebas clínicas ni validación con usuarios.
 
-Si quieres, ajusto el tono (más técnico o más orientado a producto), traduzco todo el README al español por completo, o preparo un `README.md` global en la raíz con instrucciones de monorepo.
+## Organización
+
+```text
+src/
+├── components/   componentes reutilizables
+├── data/         contenido educativo de diabetes, tratamientos y alimentación
+├── layouts/      cabecera, pie y estructura principal
+├── pages/        rutas y páginas
+├── services/     cliente Axios base
+├── styles/       estilos específicos
+├── App.tsx       configuración de React Router
+└── main.tsx      punto de entrada
+```
+
+## Rutas
+
+- `/`: inicio.
+- `/diabetes`: diabetes Mellitus tipo 2.
+- `/tratamientos`: cuidado integral y tratamiento general.
+- `/alimentacion`: alimentación y cuidado.
+- `/actividad`: placeholder.
+- `/prevencion`: placeholder.
+- `/faq`: contenido de demostración pendiente.
+- `/chat`: chatbot local por reglas.
+- `/register`: formulario sin persistencia.
+
+## Consideraciones
+
+- `src/services/api.ts` crea una instancia base de Axios, pero no contiene operaciones de negocio.
+- `VITE_API_BASE_URL` puede configurar la URL base si se implementa una integración real.
+- El asistente no debe presentarse como IA clínica ni sustituir la orientación médica.
+- Las fuentes mostradas como pendientes deben reemplazarse por referencias verificadas antes de afirmar que el contenido está respaldado.
+
+Para el objetivo del proyecto, el estado completo, la arquitectura futura y el contexto académico, consulta el [`README.md`](../README.md) de la raíz.
