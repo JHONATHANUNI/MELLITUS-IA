@@ -108,8 +108,8 @@ export function Alimentacion() {
 
       <section className="card" aria-label="Acceso al asistente educativo">
         <SectionHeader title="¿Tienes preguntas sobre alimentación?" />
-        <p>Diabetes Educa IA podrá ayudarte a comprender conceptos generales relacionados con alimentación y Diabetes Mellitus Tipo 2.</p>
-        <Link to="/chat" className="btn primary">Preguntar al asistente</Link>
+        <p>El chat disponible es un prototipo local de respuestas generales; no consulta fuentes ni ofrece recomendaciones personales.</p>
+        <Link to="/chat" className="btn primary">Abrir prototipo de chat</Link>
       </section>
     </>
   )

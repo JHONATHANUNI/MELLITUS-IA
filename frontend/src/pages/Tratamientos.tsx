@@ -79,7 +79,7 @@ export function Tratamientos() {
 
       <section className="card" aria-label="Preguntas sobre tratamientos"><SectionHeader title="Preguntas sobre tratamientos" /><div className="learning-grid">{treatmentQuestions.map((question) => <Link key={question} to="/faq" style={{ textDecoration: 'none' }}><Card title={question} description="Consulta más información en preguntas frecuentes." /></Link>)}</div></section>
 
-      <section className="card" aria-label="Acceso al asistente educativo"><SectionHeader title="¿Tienes dudas sobre algún concepto?" /><p>Diabetes Educa IA puede ayudarte a comprender conceptos generales relacionados con el manejo de la Diabetes Tipo 2.</p><Link to="/chat" className="btn primary">Preguntar al asistente</Link></section>
+      <section className="card" aria-label="Acceso al prototipo educativo"><SectionHeader title="¿Tienes dudas sobre algún concepto?" /><p>El chat es un prototipo de respuestas locales y no consulta fuentes ni ofrece recomendaciones personalizadas.</p><Link to="/chat" className="btn primary">Abrir prototipo de chat</Link></section>
 
       <section className="card" aria-label="Fuentes"><SectionHeader title="Fuentes" subtitle="Espacio preparado para incorporar referencias verificadas." /><SourceReference sources={['Fuente científica: pendiente de completar con una referencia verificada.', 'Guía clínica: pendiente de completar con una referencia verificada.', 'Recurso educativo: pendiente de completar con una referencia verificada.']} /></section>
     </>

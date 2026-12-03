@@ -70,7 +70,7 @@ export function Diabetes() {
 
       <section className="card" aria-label="Fuentes"><SectionHeader title="Fuentes" subtitle="Espacio preparado para incorporar referencias verificadas." /><SourceReference sources={['Fuente científica: pendiente de completar con una referencia verificada.', 'Guía clínica: pendiente de completar con una referencia verificada.', 'Recurso educativo: pendiente de completar con una referencia verificada.']} /></section>
 
-      <section className="card" aria-label="Acceso al asistente educativo"><SectionHeader title="¿Quieres saber más?" /><p>Nuestro asistente educativo puede ayudarte a encontrar información relacionada con Diabetes Mellitus Tipo 2.</p><Link to="/chat" className="btn primary">Hablar con Diabetes Educa IA</Link></section>
+      <section className="card" aria-label="Acceso al prototipo educativo"><SectionHeader title="¿Quieres explorar el prototipo?" /><p>Prueba el chat local para ver una demostración limitada de respuestas educativas predefinidas.</p><Link to="/chat" className="btn primary">Abrir prototipo de chat</Link></section>
     </>
   )
 }

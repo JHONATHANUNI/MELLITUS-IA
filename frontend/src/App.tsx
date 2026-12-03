@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import './App.css'
 import { Chat } from './pages/Chat'
 import { Home } from './pages/Home'
 import { Register } from './pages/Register'
@@ -9,6 +8,7 @@ import { Alimentacion } from './pages/Alimentacion'
 import { ActividadFisica } from './pages/ActividadFisica'
 import { Prevencion } from './pages/Prevencion'
 import { FAQ } from './pages/FAQ'
+import { NotFound } from './pages/NotFound'
 import { MainLayout } from './layouts/MainLayout'
 
 function App() {
@@ -25,6 +25,7 @@ function App() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/register" element={<Register />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </MainLayout>
     </BrowserRouter>

@@ -3,24 +3,24 @@ import { ContentSection } from '../components/ContentSection'
 import { CategoryCard } from '../components/CategoryCard'
 import { LearningCard } from '../components/LearningCard'
 import { ChatPreview } from '../components/ChatPreview'
-import { Button } from '../components/Button'
+import { StatusNotice } from '../components/StatusNotice'
 
 export function Home() {
   return (
     <>
       <section className="hero-section" aria-label="Hero">
-        <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ flex: '1 1 420px' }}>
-            <div className="small" style={{ fontWeight: 700, color: 'var(--color-secondary)' }}>
+        <div className="home-hero-grid">
+          <div className="home-hero-copy">
+            <div className="eyebrow">
               EDUCACIÓN EN SALUD
             </div>
-            <h1 style={{ marginTop: '0.5rem', fontSize: '2rem' }}>Comprende la diabetes. Aprende a cuidarte.</h1>
-            <p className="small" style={{ marginTop: '0.75rem' }}>
-              Información educativa sobre Diabetes Mellitus Tipo 2 y orientación inteligente para ayudarte a
-              comprender mejor la enfermedad y sus cuidados.
+            <h1>Comprende la diabetes. Aprende a cuidarte.</h1>
+            <p className="small">
+              Información educativa sobre Diabetes Mellitus Tipo 2 para comprender mejor la enfermedad y conversar
+              con profesionales de salud.
             </p>
 
-            <div className="actions" style={{ marginTop: '1rem' }}>
+            <div className="actions">
               <Link to="/diabetes" className="btn primary">
                 Explorar información
               </Link>
@@ -30,22 +30,22 @@ export function Home() {
             </div>
           </div>
 
-          <div style={{ flex: '0 0 360px' }}>
-            <div style={{ borderRadius: '12px', padding: '1rem', background: 'linear-gradient(135deg, #fff, #f6fbff)' }}>
+          <aside className="home-hero-aside">
+            <div className="home-prompt">
               <h3 style={{ marginTop: 0 }}>¿Tienes una pregunta?</h3>
-              <p className="small">Nuestro asistente puede ayudarte a encontrar información educativa.</p>
-              <div style={{ marginTop: '1rem' }}>
-                <Button variant="primary" onClick={() => {}}>
+              <p className="small">Explora el prototipo de respuestas educativas locales.</p>
+              <div className="home-prompt-action">
+                <Link to="/chat" className="btn primary">
                   Hablar con el asistente
-                </Button>
+                </Link>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
 
       <ContentSection title="Conocer es el primer paso" lead="La información es la base del autocuidado.">
-        <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: '1fr 320px' }}>
+        <div className="home-intro-grid">
           <div>
             <p>
               La Diabetes Mellitus Tipo 2 es una condición que requiere conocimiento, seguimiento y hábitos de
@@ -75,7 +75,7 @@ export function Home() {
       </ContentSection>
 
       <ContentSection title="¿Por qué es importante conocerla?">
-        <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(4, 1fr)' }}>
+        <div className="home-reasons-grid">
           <div className="card">
             <h4>01 — Comprender</h4>
             <p className="small">Conocer los conceptos básicos permite entender mejor la información relacionada con la enfermedad.</p>
@@ -105,10 +105,10 @@ export function Home() {
       </ContentSection>
 
       <ContentSection title="¿Tienes una pregunta?">
-        <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: '1fr 360px' }}>
+        <div className="home-assistant-grid">
           <div>
-            <p className="small">Diabetes Educa IA puede ayudarte a encontrar información educativa sobre Diabetes Mellitus Tipo 2.</p>
-            <div style={{ marginTop: '1rem' }}>
+            <p className="small">El chat disponible es un prototipo local con respuestas predefinidas y alcance limitado.</p>
+            <div className="home-chat-action">
               <Link to="/chat" className="btn primary">
                 Hablar con el asistente
               </Link>
@@ -117,6 +117,9 @@ export function Home() {
 
           <div>
             <ChatPreview />
+            <StatusNotice status="Prototipo">
+              Vista previa ilustrativa. El chat actual usa respuestas locales, sin IA ni RAG.
+            </StatusNotice>
           </div>
         </div>
         <div style={{ marginTop: '0.75rem' }} className="small">
@@ -124,26 +127,32 @@ export function Home() {
         </div>
       </ContentSection>
 
-      <ContentSection title="Información respaldada" lead="Fuentes y recursos">
-        <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(3, 1fr)' }}>
+      <ContentSection title="Fuentes por verificar" lead="Referencias pendientes de revisión y publicación">
+        <StatusNotice status="En desarrollo">
+          Esta versión aún no presenta una bibliografía clínica verificada.
+        </StatusNotice>
+        <div className="source-grid">
           <div className="card">
-            <h4>Fuente científica</h4>
+            <h4>Literatura científica</h4>
+            <p className="small">Pendiente de selección y verificación.</p>
           </div>
           <div className="card">
-            <h4>Guía clínica</h4>
+            <h4>Guías clínicas</h4>
+            <p className="small">Pendiente de selección y verificación.</p>
           </div>
           <div className="card">
-            <h4>Recurso educativo</h4>
+            <h4>Recursos educativos</h4>
+            <p className="small">Pendiente de selección y verificación.</p>
           </div>
         </div>
       </ContentSection>
 
       <ContentSection title="Empieza a aprender sobre Diabetes Mellitus Tipo 2">
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <div style={{ flex: 1 }}>
+        <div className="home-cta">
+          <div>
             <p className="small">Explora información educativa o conversa con nuestro asistente.</p>
           </div>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div className="home-cta-actions">
             <Link to="/diabetes" className="btn secondary">
               Explorar información
             </Link>

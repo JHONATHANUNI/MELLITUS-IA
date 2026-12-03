@@ -1,8 +1,8 @@
 export function Footer() {
   return (
-    <footer style={{ textAlign: 'center', padding: '1.25rem', color: '#64748b' }}>
+    <footer className="site-footer">
       <div className="small">Diabetes Educa — Contenido informativo y educativo.</div>
-      <div className="small">Fuentes: publicaciones científicas y guías clínicas (por validar).</div>
+      <div className="small">Referencias clínicas pendientes de curaduría y verificación.</div>
     </footer>
   )
 }

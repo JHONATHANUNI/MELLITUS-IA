@@ -1,17 +1,25 @@
-import express from 'express'
-import cors from 'cors'
-import dotenv from 'dotenv'
-import routes from './routes'
+import 'dotenv/config'
+import { app } from './app'
 
-dotenv.config()
-
-const app = express()
-const port = process.env.PORT || '4000'
-
-app.use(cors())
-app.use(express.json())
-app.use(routes)
-
-app.listen(Number(port), () => {
-  console.log(`Server running on http://localhost:${port}`)
+const port = Number(process.env.PORT || 4000)
+const host = process.env.HOST || '0.0.0.0'
+const server = app.listen(port, host, () => {
+  console.log(`Backend listening on ${host}:${port}`)
 })
+
+server.on('error', (error) => {
+  console.error('Backend failed to start:', error.message)
+  process.exitCode = 1
+})
+
+const shutdown = () => {
+  server.close((error) => {
+    if (error) {
+      console.error('Backend shutdown failed:', error.message)
+      process.exitCode = 1
+    }
+  })
+}
+
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)

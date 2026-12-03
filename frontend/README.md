@@ -1,23 +1,25 @@
-# Frontend — Diabetes Educa IA
+# Frontend
 
-Este paquete contiene la interfaz web de MELLITUS-IA, construida con React, TypeScript y Vite.
+Aplicación React + TypeScript + Vite para presentar información educativa sobre Diabetes Mellitus Tipo 2.
 
-## Estado actual
+## Estado real
 
-- Implementado: navegación pública, diseño responsivo básico y páginas de inicio, diabetes tipo 2, tratamientos y alimentación.
-- Prototipo: chat local en `/chat` que busca palabras clave y devuelve respuestas predefinidas.
-- Placeholder: actividad física, prevención y FAQ tienen rutas, pero el contenido todavía no está desarrollado.
-- No implementado: autenticación, persistencia, llamadas reales al backend y comunicación con un modelo de IA.
-- Registro: el formulario de `/register` es solo una interfaz visual; no envía ni almacena datos.
+- Rutas educativas con contenido local para diabetes, tratamientos y alimentación.
+- Actividad física, prevención y FAQ tienen contenido informativo general pendiente de curaduría clínica/editorial.
+- El chat es un prototipo de respuestas locales; no usa IA, RAG ni servicios remotos.
+- El formulario de registro es visual y no crea cuentas ni envía datos.
+- `src/services/api.ts` solo configura un cliente Axios base; actualmente no se consume.
 
-## Ejecutar
+La interfaz tiene propósito educativo. No diagnostica, prescribe ni sustituye la valoración de profesionales de salud.
+
+## Desarrollo
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite mostrará la URL local de desarrollo. Los módulos educativos pueden abrirse sin backend porque el chat actual no consume una API.
+En desarrollo, Vite reenvía `/health` y `/api` al backend local. Configura `API_PROXY_TARGET` en `.env.local` si el backend escucha en otra dirección.
 
 ## Validación
 
@@ -26,39 +28,8 @@ npm run lint
 npm run build
 ```
 
-El script `build` compila el código de React y genera la salida de Vite. Estos comandos validan el frontend, pero no constituyen pruebas clínicas ni validación con usuarios.
+No hay pruebas automatizadas configuradas actualmente en este paquete.
 
-## Organización
+## Despliegue estático
 
-```text
-src/
-├── components/   componentes reutilizables
-├── data/         contenido educativo de diabetes, tratamientos y alimentación
-├── layouts/      cabecera, pie y estructura principal
-├── pages/        rutas y páginas
-├── services/     cliente Axios base
-├── styles/       estilos específicos
-├── App.tsx       configuración de React Router
-└── main.tsx      punto de entrada
-```
-
-## Rutas
-
-- `/`: inicio.
-- `/diabetes`: diabetes Mellitus tipo 2.
-- `/tratamientos`: cuidado integral y tratamiento general.
-- `/alimentacion`: alimentación y cuidado.
-- `/actividad`: placeholder.
-- `/prevencion`: placeholder.
-- `/faq`: contenido de demostración pendiente.
-- `/chat`: chatbot local por reglas.
-- `/register`: formulario sin persistencia.
-
-## Consideraciones
-
-- `src/services/api.ts` crea una instancia base de Axios, pero no contiene operaciones de negocio.
-- `VITE_API_BASE_URL` puede configurar la URL base si se implementa una integración real.
-- El asistente no debe presentarse como IA clínica ni sustituir la orientación médica.
-- Las fuentes mostradas como pendientes deben reemplazarse por referencias verificadas antes de afirmar que el contenido está respaldado.
-
-Para el objetivo del proyecto, el estado completo, la arquitectura futura y el contexto académico, consulta el [`README.md`](../README.md) de la raíz.
+El proyecto incluye `vercel.json` para que las rutas de React Router se resuelvan mediante la aplicación SPA. Configura `VITE_API_BASE_URL` con el origen del backend solo cuando frontend y backend se desplieguen en dominios distintos. Esta variable no debe contener secretos.

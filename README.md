@@ -1,173 +1,253 @@
-# Diabetes Educa IA / MELLITUS-IA
+# mellitus-ia
 
-> **Anteproyecto universitario y prototipo educativo en desarrollo.** No existe un despliegue clínico en producción ni validación clínica ni recolección de datos reales de pacientes.
+Diabetes Educa es una plataforma web educativa sobre Diabetes Mellitus Tipo 2. El repositorio contiene actualmente un frontend educativo en desarrollo y un backend mínimo. La integración de IA/RAG es un objetivo futuro, no una funcionalidad disponible.
 
-## Problema
+La plataforma no sustituye el diagnostico, tratamiento ni la atencion de profesionales de la salud.
 
-Las personas con Diabetes Mellitus Tipo 2 necesitan comprender y aplicar el cuidado diario relacionado con glucosa, alimentación, actividad física, prevención y seguimiento. En ese contexto existen barreras como la baja alfabetización sanitaria y la exposición a fuentes abiertas o asistentes de propósito general que pueden entregar respuestas genéricas, imprecisas o poco contextualizadas.
+## Objetivo
 
-## Solución
+Construir una experiencia educativa publica, profesional y mantenible para comprender la Diabetes Mellitus Tipo 2. La integracion de IA se evaluara en una fase posterior y no forma parte de las funcionalidades actuales.
 
-**Diabetes Educa IA** propone una plataforma web accesible desde el navegador que organice información educativa validable y la acompañe con un agente conversacional basado en IA. La evolución prevista del agente contempla una arquitectura **RAG** (_Retrieval-Augmented Generation_) sobre una base de conocimiento curada a partir de guías clínicas y literatura científica, con el objetivo de complementar —nunca reemplazar— la atención profesional.
+## Estado actual
 
-### Aviso obligatorio
+- FASE 1 - COMPLETADA: design system y arquitectura base del frontend.
+- FASE 2 - COMPLETADA: Home.
+- FASE 3 - COMPLETADA: Diabetes Mellitus Tipo 2.
+- FASE 4 - COMPLETADA: Tratamientos.
+- FASE 5 - COMPLETADA: Alimentación.
+- FASES 6-8 - CONTENIDO GENERAL IMPLEMENTADO: Actividad física, prevención y FAQ; pendiente curaduría clínica/editorial.
 
-La plataforma y cualquier asistente asociado son recursos de orientación **educativa e informativa** para apoyar el autocuidado y la autogestión. Nunca sustituyen el diagnóstico, tratamiento, prescripción ni criterio de un profesional médico. Ante síntomas, cambios en la salud o dudas sobre un tratamiento, debe consultarse al equipo de salud correspondiente.
+## Caracteristicas actuales
 
-## Estado actual del repositorio
+- Navegacion publica con React Router.
+- Home con navegación a contenidos, tarjetas educativas y una vista previa estática del chat.
+- Contenido educativo local sobre Diabetes Mellitus Tipo 2, tratamientos y alimentación.
+- Páginas de actividad física, prevención y FAQ con información general pendiente de curaduría clínica/editorial.
+- Componentes reutilizables para tarjetas, secciones, avisos, procesos, mitos y referencias.
+- Diseño responsive, navegación móvil y avisos explícitos para prototipos.
+- Datos educativos separados en `frontend/src/data/`.
+- Chat prototipo con respuestas locales por reglas; no utiliza IA, RAG ni fuentes conectadas.
+- Registro visual sin envío de datos ni creación de cuentas.
 
-Este apartado separa lo confirmado en el código de lo proyectado en el anteproyecto.
-
-| Componente | Implementado actualmente | Pendiente o diseñado para fases futuras |
-|---|---|---|
-| **Frontend** | React 19, TypeScript, Vite 8, React Router 7 y una biblioteca local de componentes. Hay páginas públicas para inicio, diabetes tipo 2, tratamientos y alimentación; estilos responsivos y datos educativos separados de la interfaz. | Completar actividad física, prevención y FAQ; integrar validaciones y estados reales de interacción. |
-| **Chat** | Interfaz interactiva en `/chat` que clasifica palabras clave y devuelve respuestas locales predefinidas. También existe una vista previa visual en la página de inicio. | Modelo de lenguaje, recuperación de conocimiento, RAG, historial, trazabilidad de fuentes y manejo avanzado de conversaciones. |
-| **Backend** | Node.js, Express 5 y TypeScript. `GET /health` devuelve `{"status":"ok"}` y el servidor usa CORS, JSON y dotenv. | PostgreSQL persistente, autenticación, modelos, servicios de negocio, endpoint de chat, pruebas automatizadas y configuración de despliegue. |
-| **IA/RAG** | No existe integración activa. El archivo `.env.example` incluye una variable ilustrativa para Gemini y el proyecto declara dependencias de infraestructura, pero no hay código que las utilice para generar respuestas o consultar documentos. | Pipeline de ingesta, fragmentación, embeddings, recuperación, generación con fuentes, evaluación de respuestas y protección contra usos clínicos indebidos. |
-| **Fuentes y calidad** | Las páginas cuentan con estructura para avisos y referencias. Algunas secciones contienen texto de demostración o indican que las fuentes siguen pendientes. | Incorporar una biblioteca curada y verificable de fuentes científicas/clínicas, enlazarlas desde la UI y establecer criterios de actualización y revisión. |
-| **Registro y usuarios** | Existe únicamente un formulario visual en `/register`; no tiene envío ni persistencia. | Flujo real de autenticación, autorización, privacidad, consentimiento y administración de cuentas. |
-
-No debe interpretarse como activos los elementos solo declarados en dependencias o variables de ejemplo.
-
-## Tecnologías
+## Tecnologias
 
 ### Frontend
 
-- React 19
-- TypeScript 6
-- Vite 8
-- React Router DOM 7
-- Axios 1 como cliente base sin llamadas de negocio implementadas
-- ESLint 10
+- React 19.
+- TypeScript 6.
+- Vite 8.
+- React Router DOM 7.
+- Axios 1, configurado como cliente base sin integracion de negocio.
+- ESLint 10.
 
 ### Backend
 
-- Node.js con TypeScript
-- Express 5
-- CORS y dotenv
-- Dependencias declaradas pero no integradas funcionalmente: bcrypt, JSON Web Token y PostgreSQL (`pg`)
+- Node.js con TypeScript.
+- Express 5.
+- CORS y dotenv están conectados al servidor. No hay autenticación ni persistencia implementadas.
+- El backend compila y expone `GET /health`; autenticación, persistencia y funcionalidades de negocio no están implementadas.
 
-## Estructura del repositorio
+## Estructura actual
 
 ```text
-MELLITUS-IA/
+mellitus-ia/
 ├── frontend/
-│   ├── src/
-│   │   ├── components/     componentes reutilizables
-│   │   ├── data/           datos educativos de diabetes, tratamientos y alimentación
-│   │   ├── layouts/        estructura principal de la aplicación
-│   │   ├── pages/          páginas y rutas públicas
-│   │   ├── services/       cliente Axios base
-│   │   ├── styles/         estilos específicos
-│   │   └── App.tsx         configuración de rutas
-│   ├── index.html
-│   └── package.json
-├── backend/
-│   ├── src/
-│   │   ├── controllers/    controlador de salud
-│   │   ├── routes/         registro de rutas
-│   │   └── index.ts        arranque de Express
-│   └── package.json
-├── docs/
-│   └── contexto-y-solucion.md
-└── README.md
+│   ├── src/components/   Componentes reutilizables y avisos de estado
+│   ├── src/data/         Contenido educativo local
+│   ├── src/layouts/      Layout compartido
+│   ├── src/pages/        Vistas y rutas, incluido 404
+│   ├── src/services/     Cliente Axios configurable, aún sin llamadas de negocio
+│   ├── src/styles/       Estilos de componentes
+│   └── vercel.json       Rewrite SPA para Vercel
+└── backend/
+    └── src/
+        ├── app.ts        Configuración de Express y CORS
+        ├── controllers/ Controlador de health
+        ├── routes/      Declara `GET /health`
+        └── index.ts     Arranque del servidor
 ```
 
-Las carpetas `config`, `middlewares`, `models` y `services` pueden existir como reservadas o estructura preparatoria; no representan una funcionalidad activa hasta que exista implementación funcional y verificable.
+## Arquitectura objetivo (propuesta)
 
-## Páginas actuales
+La estructura futura y el contrato propuesto están en [docs/architecture.md](docs/architecture.md). Son una dirección de diseño, no funcionalidades implementadas.
 
-| Ruta | Estado observado |
-|---|---|
-| `/` | Inicio desarrollado. |
-| `/diabetes` | Módulo educativo desarrollado sobre concepto, proceso glucosa-insulina, factores, señales y seguimiento. |
-| `/tratamientos` | Módulo educativo desarrollado sobre cuidado integral y tratamiento farmacológico general. |
-| `/alimentacion` | Módulo desarrollado sobre principios, grupos de alimentos, hábitos, etiquetas y mitos. |
-| `/actividad` | Placeholder con texto pendiente. |
-| `/prevencion` | Placeholder con texto pendiente. |
-| `/faq` | Acordeón con contenido de demostración pendiente de completar. |
-| `/chat` | Prototipo local por reglas; no utiliza LLM ni RAG. |
-| `/register` | Formulario visual sin persistencia ni autenticación. |
+## Componentes
 
-## Ejecución local
+- `Header`, `Footer`, `MainLayout`: estructura y navegacion global.
+- `Button`, `Card`: controles y contenedores reutilizables.
+- `ContentSection`, `SectionHeader`: organizacion semantica de contenido.
+- `EducationalNotice`, `SourceReference`: avisos educativos y referencias.
+- `FAQAccordion`: preguntas desplegables.
+- `CategoryCard`, `LearningCard`, `ChatPreview`: bloques de Home.
+- `ProcessSteps`, `MythReality`: procesos y comparación de mitos con realidades.
+- `StatusNotice`: identifica páginas en desarrollo y funciones de prototipo.
 
-### Requisitos
+## Paginas y rutas
 
-- Node.js compatible con los paquetes utilizados
-- npm
+| Ruta | Pagina | Estado |
+|---|---|---|
+| `/` | Home | Completada |
+| `/diabetes` | Diabetes Mellitus Tipo 2 | Completada |
+| `/tratamientos` | Tratamientos | Completada |
+| `/alimentacion` | Alimentacion | Completada |
+| `/actividad` | Actividad física | Contenido general; pendiente de curaduría clínica/editorial |
+| `/prevencion` | Prevención y cuidados | Contenido general; pendiente de curaduría clínica/editorial |
+| `/faq` | Preguntas frecuentes | Respuestas informativas generales |
+| `/chat` | Asistente educativo | Prototipo local; sin IA/RAG |
+| `/register` | Registro visual | Prototipo; no envía datos ni crea cuentas |
+| Otras rutas | No encontrada | Página 404 |
 
-### Backend
+## Bitácora de desarrollo por fases
+
+### Fase 1 — Base visual
+
+- **Ruta/página:** Base compartida del frontend.
+- **Objetivo de la fase:** Establecer una interfaz visual, accesible y reutilizable para la plataforma educativa.
+- **Secciones/funcionalidades implementadas:** Design System, variables CSS, header, footer, layout principal, responsive base y foco visible.
+- **Componentes reutilizados:** No aplica; corresponde a la base inicial.
+- **Componentes nuevos:** `Header`, `Footer`, `MainLayout`, `Button`, `Card`, `ContentSection`, `SectionHeader`, `EducationalNotice`, `SourceReference`, `FAQAccordion`.
+- **Datos:** No aplica.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** El chatbot, las fuentes verificadas y la lógica de negocio permanecen pendientes para fases posteriores.
+
+### Fase 2 — Home
+
+- **Ruta/página:** `/` — Home.
+- **Objetivo de la fase:** Crear la entrada principal de la plataforma y facilitar la navegación hacia los contenidos educativos.
+- **Secciones/funcionalidades implementadas:** Hero, introducción, categorías educativas, aprendizaje, preview del chatbot, fuentes y CTA final.
+- **Componentes reutilizados:** `ContentSection`, `Button`, `MainLayout` y componentes visuales base.
+- **Componentes nuevos:** `CategoryCard`, `LearningCard`, `ChatPreview`.
+- **Datos:** Contenido presentado directamente en `frontend/src/pages/Home.tsx`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** Las fuentes verificadas y la integración funcional del chatbot siguen pendientes.
+
+### Fase 3 — Diabetes Mellitus Tipo 2
+
+- **Ruta/página:** `/diabetes` — Diabetes Mellitus Tipo 2.
+- **Objetivo de la fase:** Presentar información educativa estructurada sobre la Diabetes Tipo 2 con una experiencia clara y accesible.
+- **Secciones/funcionalidades implementadas:** Hero, aviso educativo, definición, proceso relacionado con la glucosa, factores asociados, señales, identificación, seguimiento, cuidado integral, mitos, preguntas, fuentes y CTA al chat.
+- **Componentes reutilizados:** `Card`, `EducationalNotice`, `SectionHeader`, `SourceReference` y `Link`.
+- **Componentes nuevos:** `ProcessSteps`, `MythReality`.
+- **Datos:** `frontend/src/data/diabetes.ts`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** Incorporar fuentes verificadas y mantener pendiente la integración real del chatbot.
+
+### Fase 4 — Tratamientos
+
+- **Ruta/página:** `/tratamientos` — Tratamientos.
+- **Objetivo de la fase:** Explicar el tratamiento como un cuidado integral adaptado a cada persona, sin prescripción médica.
+- **Secciones/funcionalidades implementadas:** Hero, aviso educativo, enfoque integral, hábitos, tratamiento farmacológico conceptual, seguimiento, adherencia, orientación profesional, mitos, preguntas, fuentes y CTA al chat.
+- **Componentes reutilizados:** `Card`, `SectionHeader`, `EducationalNotice`, `ProcessSteps`, `MythReality`, `SourceReference`, `Button` y `Link`.
+- **Componentes nuevos:** No se crearon componentes nuevos.
+- **Datos:** `frontend/src/data/tratamientos.ts`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ.
+- **Estado en Git:** Consolidada en `c6dffd1`, subida a `origin/main`.
+- **Pendientes de la fase:** Incorporar fuentes verificadas y mantener pendiente cualquier integración de IA o backend.
+
+### Fase 5 — Alimentación
+
+- **Ruta/página:** `/alimentacion` — Alimentación y Diabetes Mellitus Tipo 2.
+- **Objetivo de la fase:** Ampliar la plataforma educativa con información general, visual y no prescriptiva sobre alimentación y cuidado integral.
+- **Secciones/funcionalidades implementadas:** Hero, aviso educativo, importancia de la alimentación, principios, grupos de alimentos, hábitos, lectura de etiquetas, planificación, bebidas, consejos diarios, mitos, FAQ, fuentes y CTA al chat.
+- **Componentes reutilizados:** `Card`, `SectionHeader`, `EducationalNotice`, `MythReality`, `FAQAccordion`, `SourceReference` y `Link`.
+- **Componentes nuevos:** No se crearon componentes nuevos.
+- **Datos:** `frontend/src/data/alimentacion.ts`.
+- **Validación:** lint OK, build OK, responsive verificado SÍ en 320, 390, 768 y 1440 px; sin overflow horizontal.
+- **Estado en Git:** Commit `d19e5f1`, incluido en la rama `main` actual.
+- **Pendientes de la fase:** Incorporar fuentes verificadas; el chatbot continúa siendo una interfaz de prototipo sin IA.
+
+### Fases 6-8 — Contenido educativo general
+
+- **Rutas:** `/actividad`, `/prevencion` y `/faq`.
+- **Implementación:** datos locales, secciones informativas y reutilización de tarjetas, pasos, mitos/realidades y acordeones.
+- **Límite:** contenido general pendiente de revisión editorial y curaduría de fuentes clínicas; no es orientación individual.
+
+## Design System
+
+Los tokens actuales se encuentran en `frontend/src/index.css`:
+
+- Colores: primario verde profundo, acento terracota, fondo verde grisáceo claro y texto oscuro de alto contraste; tokens en `frontend/src/index.css`.
+- Tipografia declarada: `Inter`, con fallbacks del sistema.
+- Espaciado: escala de `4px` a `96px`.
+- Border radius: `6px`, `12px`, `16px` y `9999px`.
+- Sombras: `shadow-sm`, `shadow-md` y `shadow-lg`.
+- Responsive: breakpoints principales en `600px`, `680px`, `800px`, `980px` y `1024px`.
+- Accesibilidad: foco visible en enlaces, botones, inputs y textareas; se respeta `prefers-reduced-motion`.
+
+## Seguridad
+
+No subir `.env`, `.env.*`, API keys, tokens, contrasenas, certificados ni credenciales. Los secretos deben permanecer fuera del repositorio. Las variables del backend se mantienen en archivos locales ignorados por Git.
+
+## Instalacion y desarrollo
+
+Instalar dependencias por paquete:
 
 ```bash
 cd backend
 npm install
+
+cd ../frontend
+npm install
+```
+
+Iniciar el backend:
+
+```bash
+cd backend
 npm run dev
 ```
 
-Por defecto escucha en `http://localhost:4000`. La ruta disponible es:
-
-```text
-GET http://localhost:4000/health
-```
-
-### Frontend
+Iniciar el frontend en otra terminal:
 
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
 
-Vite mostrará la URL local en la terminal. El cliente frontend no requiere actualmente servicios externos para mostrar las páginas implementadas.
+## Build y validacion
 
-### Validación disponible
-
-Desde `frontend/`:
+Validación desde cada paquete:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-El backend dispone de un script `test` provisional que no ejecuta pruebas; no debe presentarse como cobertura o suite existente.
+En `backend/`, los scripts `build`, `start` y `test` están disponibles. `npm test` compila y prueba `GET /health` con un servidor HTTP temporal.
 
-## Alcance y desarrollo planteado
+## Estado de IA
 
-La planificación metodológica y técnica cubre, entre otros aspectos:
+La interfaz del chat existe como prototipo y utiliza respuestas locales simples. No están implementados un modelo de IA, APIs externas, RAG, corpus curado, citas recuperadas ni historial.
 
-- completar las secciones de actividad física, prevención y FAQ;
-- incorporar referencias científicas y clínicas verificables;
-- diseñar e implementar el servicio de chat;
-- construir una base de conocimiento curada y un pipeline RAG;
-- evaluar calidad, trazabilidad y seguridad de las respuestas;
-- implementar únicamente si se justifica autenticación, persistencia, administración o necesidades reales;
-- realizar pruebas primero mediante escenarios simulados y/o con avales éticos adecuados antes de cualquier validación con usuarios.
+## Estado del backend
 
-## Criterios éticos y legales a considerar
+El backend Express expone `GET /health`. La conexión funcional a PostgreSQL, autenticación, modelos, persistencia y endpoints de negocio permanecen pendientes.
 
-El desarrollo debe contemplar:
+## Variables de entorno
 
-- Resolución 8430 de 1993;
-- Ley 1581 de 2012 y Decreto 1377 de 2013, para tratamiento y protección de datos personales;
-- Ley 23 de 1981, para el rigor ético y científico en información relacionada con salud;
-- minimización de datos y ausencia de historia clínica real en el prototipo;
-- avisos visibles que distingan orientación educativa de atención clínica;
-- trazabilidad de fuentes y revisión responsable del conocimiento;
-- limitaciones claras para prevenir diagnóstico, prescripción o sustitución profesional.
+- Backend: `PORT`, `HOST`, `CORS_ORIGIN`.
+- Frontend: `VITE_API_BASE_URL`, `API_PROXY_TARGET` (proxy de desarrollo de Vite).
 
-Los lineamientos anteriores deben verificarse con asesores académicos, legales y/o éticos según el alcance del proyecto.
+No se necesitan credenciales para las funciones actuales. En producción, `CORS_ORIGIN` debe contener el origen exacto del frontend. Las claves de servicios futuros no deben enviarse al frontend ni guardarse en Git.
 
-## Próximos pasos
+## Despliegue
 
-1. Completar las páginas placeholder y marcar visualmente cualquier contenido de demostración.
-2. Consolidar una biblioteca de fuentes verificadas y retirar referencias genéricas de la interfaz.
-3. Diseñar contratos entre frontend y backend antes de implementar autenticación o chat.
-4. Implementar una suite de pruebas para componentes, API y casos conversacionales.
-5. Construir y evaluar RAG sobre conocimiento curado antes de hablar de integración activa con IA.
-6. Documentar la metodología de evaluación, sin presentar escenarios simulados como evidencia clínica.
+- Frontend: ejecutar `npm run build` en `frontend/` y publicar `frontend/dist/` como sitio estático. `frontend/vercel.json` resuelve las rutas SPA en Vercel.
+- Backend: ejecutar `npm run build` y luego `npm start` en `backend/`; asignar `PORT` desde el proveedor y configurar `CORS_ORIGIN` con el dominio frontend.
+- El frontend todavía no llama endpoints de negocio. `VITE_API_BASE_URL` configura el cliente base existente.
 
-Para una descripción ampliada del problema y la solución propuesta, consulta [`docs/contexto-y-solucion.md`](docs/contexto-y-solucion.md). Para la documentación del frontend, consulta [`frontend/README.md`](frontend/README.md).
+## Alcance pendiente
 
-## Resumen de portafolio
+- Revisión editorial y curaduría de fuentes para actividad física, prevención y FAQ.
+- FASE 9 - Chatbot.
+- FASE 10 - Backend.
+- FASE 11 - Integracion IA.
+- FASE 12 - Fuentes/RAG.
+- FASE 13 - Pruebas y refinamiento.
 
-**MELLITUS-IA** muestra el diseño de una plataforma educativa sobre Diabetes Mellitus Tipo 2 y el anteproyecto de un agente conversacional basado en conocimiento curado. El estado reproducible del repositorio incluye navegación pública, módulos educativos, componentes reutilizables y un servidor mínimo de salud; la integración de IA, RAG, persistencia, autenticación y despliegue son fases futuras y no deben presentar como funcionalidad existente.
+## Contribucion y flujo de trabajo
+
+El proyecto se desarrolla fase por fase. Cada fase se revisa, compila y valida antes de iniciar la siguiente. Se priorizan cambios simples, claros y mantenibles, evitando agregar arquitectura o dependencias sin una necesidad concreta.
